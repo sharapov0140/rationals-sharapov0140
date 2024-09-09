@@ -74,6 +74,7 @@ public class Rational implements IRational {
         return this.numerator == that.numerator && this.denominator == that.denominator; // if the numerator and denominator are the same, then the rational numbers are the same
     }
 
+
     /**
      * If this is positive, the string should be of the form `numerator/denominator`
      * <p>
