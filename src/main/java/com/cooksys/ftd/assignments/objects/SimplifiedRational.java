@@ -11,8 +11,24 @@ public class SimplifiedRational implements IRational {
      * @return the greatest common denominator, or shared factor, of `a` and `b`
      * @throws IllegalArgumentException if a <= 0 or b < 0
      */
+    //    2. Adding fields:
+    //            * Added private final fields for numerator and denominator in both Rational and SimplifiedRational classes.
+    private int numerator;
+    private int denominator;
+
+//    4. GCD method:
+//            * Used Math.abs() when calling GCD to ensure only positive values are passed.
+//            * Implemented Euclidean's algorithm for efficiency.
     public static int gcd(int a, int b) throws IllegalArgumentException {
-        throw new MissingImplementationException();
+        if (a <= 0 || b < 0) {
+            throw new IllegalArgumentException("a must be positive and b must be non-negative");
+        }
+        while (b != 0) {
+            int temp = b;
+            b = a % b;
+            a = temp;
+        }
+        return a;
     }
 
     /**
@@ -29,7 +45,14 @@ public class SimplifiedRational implements IRational {
      * @throws IllegalArgumentException if the given denominator is 0
      */
     public static int[] simplify(int numerator, int denominator) throws IllegalArgumentException {
-        throw new MissingImplementationException();
+        if (denominator == 0) {
+            throw new IllegalArgumentException("Denominator cannot be zero");
+        }
+        if (numerator == 0) {
+            return new int[]{0, 1};
+        }
+        int gcd = gcd(Math.abs(numerator), Math.abs(denominator));
+        return new int[]{numerator / gcd, denominator / gcd};
     }
 
     /**
@@ -44,8 +67,21 @@ public class SimplifiedRational implements IRational {
      * @param denominator the denominator of the rational value
      * @throws IllegalArgumentException if the given denominator is 0
      */
+//    3. Simplification in SimplifiedRational:
+//            * Performed simplification in the constructor.
+//            * Used a special case to avoid simplification when the numerator is zero.
     public SimplifiedRational(int numerator, int denominator) throws IllegalArgumentException {
-        throw new MissingImplementationException();
+        if (denominator == 0) {
+            throw new IllegalArgumentException("Denominator cannot be zero");
+        }
+        if (numerator == 0) {
+            this.numerator = 0;
+            this.denominator = 1;
+        } else {
+            int[] simplified = simplify(numerator, denominator);
+            this.numerator = simplified[0];
+            this.denominator = simplified[1];
+        }
     }
 
     /**
@@ -53,7 +89,7 @@ public class SimplifiedRational implements IRational {
      */
     @Override
     public int getNumerator() {
-        throw new MissingImplementationException();
+        return numerator;
     }
 
     /**
@@ -61,7 +97,7 @@ public class SimplifiedRational implements IRational {
      */
     @Override
     public int getDenominator() {
-        throw new MissingImplementationException();
+        return denominator;
     }
 
     /**
@@ -75,9 +111,12 @@ public class SimplifiedRational implements IRational {
      * @return the constructed rational value (specifically, a SimplifiedRational value)
      * @throws IllegalArgumentException if the given denominator is 0
      */
+    //    1. Construct method:
+    //            * Implemented it to return a new instance of the class it's in (Rational or SimplifiedRational).
+    //            * Used polymorphism to preserve the underlying type.
     @Override
     public SimplifiedRational construct(int numerator, int denominator) throws IllegalArgumentException {
-        throw new MissingImplementationException();
+        return new SimplifiedRational(numerator, denominator);
     }
 
     /**
@@ -88,7 +127,11 @@ public class SimplifiedRational implements IRational {
      */
     @Override
     public boolean equals(Object obj) {
-        throw new MissingImplementationException();
+        if (this == obj) return true;
+        if (!(obj instanceof SimplifiedRational)) return false;
+        SimplifiedRational that = (SimplifiedRational) obj;
+        return this.numerator == that.numerator && this.denominator == that.denominator;
+
     }
 
     /**
@@ -98,8 +141,15 @@ public class SimplifiedRational implements IRational {
      *
      * @return a string representation of this rational value
      */
+//    7. Implementing toString():
+//            * Used a conditional statement to determine if the fraction is negative.
+//            * Always put the negative sign at the front for negative fractions.
     @Override
     public String toString() {
-        throw new MissingImplementationException();
+        if ((numerator < 0 && denominator < 0) || (numerator >= 0 && denominator > 0)) {
+            return Math.abs(numerator) + "/" + Math.abs(denominator);
+        } else {
+            return "-" + Math.abs(numerator) + "/" + Math.abs(denominator);
+        }
     }
 }

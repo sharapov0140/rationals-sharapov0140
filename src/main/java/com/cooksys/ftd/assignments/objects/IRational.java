@@ -29,7 +29,7 @@ interface IRational {
 	 * @throws IllegalArgumentException
 	 *             if the given denominator is 0
 	 */
-	IRational construct(int numerator, int denominator) throws IllegalArgumentException;
+	IRational construct(int numerator, int denominator) throws IllegalArgumentException;// here we are tyring to create a new rational number with the given numerator and denominator so we could use it in the other methods
 
 	/**
 	 * negation of rational values
@@ -40,9 +40,10 @@ interface IRational {
 	 */
 	default IRational negate() {
 
-		return construct(getNumerator() * -1, getDenominator());
+		return construct(getNumerator() * -1, getDenominator()); // here we are trying to negate the numerator of the rational number so we could get the negation of the rational number, by negating we mean multiplying the numerator by -1. it will always
 
 	}
+
 
 	/**
 	 * inversion of rational values
@@ -54,8 +55,13 @@ interface IRational {
 	 *             if the numerator of this rational value is 0
 	 */
 	default IRational invert() throws IllegalStateException {
-		throw new MissingImplementationException();
+		if (getNumerator() == 0) {
+			throw new IllegalStateException("Can't invert a rational number with 0");
+		}
+		return construct(getDenominator(), getNumerator());
 	}
+
+
 
 	/**
 	 * addition of rational values
@@ -69,7 +75,12 @@ interface IRational {
 	 *             if that is null
 	 */
 	default IRational add(IRational that) throws IllegalArgumentException {
-		throw new MissingImplementationException();
+		if (that == null) {
+			throw new IllegalArgumentException("Can't add null to a rational number");
+		}
+		int newNumerator = (this.getNumerator() * that.getDenominator()) + (that.getNumerator() * this.getDenominator());
+		int newDenominator = this.getDenominator() * that.getDenominator();
+		return construct(newNumerator, newDenominator);
 	}
 
 	/**
@@ -84,7 +95,12 @@ interface IRational {
 	 *             if that is null
 	 */
 	default IRational sub(IRational that) throws IllegalArgumentException {
-		throw new MissingImplementationException();
+		if (that == null) {
+			throw new IllegalArgumentException("Cannot subtract null from a rational number");
+		}
+		int newNumerator = (this.getNumerator() * that.getDenominator()) - (that.getNumerator() * this.getDenominator());
+		int newDenominator = this.getDenominator() * that.getDenominator();
+		return construct(newNumerator, newDenominator);
 	}
 
 	/**
@@ -99,7 +115,12 @@ interface IRational {
 	 *             if that is null
 	 */
 	default IRational mul(IRational that) throws IllegalArgumentException {
-		throw new MissingImplementationException();
+		if (that == null) {
+			throw new IllegalArgumentException("Cannot multiply by null");
+		}
+		int newNumerator = this.getNumerator() * that.getNumerator();
+		int newDenominator = this.getDenominator() * that.getDenominator();
+		return construct(newNumerator, newDenominator);
 	}
 
 	/**
@@ -114,6 +135,14 @@ interface IRational {
 	 *             if that is null or if the numerator of that is 0
 	 */
 	default IRational div(IRational that) throws IllegalArgumentException {
-		throw new MissingImplementationException();
+		if (that == null) {
+			throw new IllegalArgumentException("Cannot divide by null");
+		}
+		if (that.getNumerator() == 0) {
+			throw new IllegalArgumentException("Cannot divide by zero");
+		}
+		int newNumerator = this.getNumerator() * that.getDenominator(); // the purpose of this is to multiply the numerator of the first rational
+		int newDenominator = this.getDenominator() * that.getNumerator(); //multiply the denominator of the first rational by the numerator of the second rational so we could get the denominator of the new rational
+		return construct(newNumerator, newDenominator);
 	}
 }
